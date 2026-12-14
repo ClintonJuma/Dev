@@ -18,7 +18,7 @@ function Hero() {
             </p>
             <div className="hero-buttons">
               <a href="#projects" className="btn btn-primary hero-btn">View Selected Projects</a>
-              <a href="/CV.pdf" download className="btn btn-primary hero-btn">Download ICT Officer CV</a>
+              <a href="#about" className="btn btn-primary hero-btn">View My Experience</a>
               <a href="#contact" className="btn btn-outline-light hero-btn">Contact Me</a>
             </div>
           </div>
