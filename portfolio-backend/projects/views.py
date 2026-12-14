@@ -1,4 +1,4 @@
-
+from django.db.models import Case, When, IntegerField
 from django.http import HttpResponse
 from rest_framework import generics
 import requests
@@ -25,7 +25,21 @@ class EducationListAPIView(generics.ListAPIView):
 
 
 class CertificationListAPIView(generics.ListAPIView):
-    queryset = Certification.objects.all()
+    # Prioritize credentials most relevant to IT support and ICT support roles.
+    queryset = Certification.objects.annotate(
+        priority=Case(
+            When(id=8, then=0),  # Google IT Support Professional Certificate
+            When(id=2, then=1),  # IBM Technical Support Certificate
+            When(id=6, then=2),  # Cisco Network Support and Security
+            When(id=7, then=3),  # Cisco Computer Hardware Basics
+            When(id=5, then=4),  # KASNEB CISSE Foundation
+            When(id=4, then=5),  # Full Stack Development
+            When(id=1, then=6),  # Google Data Analytics
+            When(id=3, then=7),  # Data Science with Python
+            default=8,
+            output_field=IntegerField(),
+        )
+    ).order_by("priority", "id")
     serializer_class = CertificationSerializer
 
 
@@ -70,4 +84,3 @@ class ContactMessageCreateAPIView(generics.CreateAPIView):
 
 def home(request):
     return HttpResponse("Welcome to my Portfolio Backend!")
-
