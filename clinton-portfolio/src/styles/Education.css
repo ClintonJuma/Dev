@@ -28,7 +28,7 @@
 
 
 .education-card p {
-    color: #cbd5e1;
+    color: var(--text-light);
     line-height: 1.8;
 }
 
@@ -72,7 +72,7 @@
 
 
 .cert-card p {
-    color: #94a3b8;
+    color: var(--muted);
     margin-bottom: 15px;
 }
 
