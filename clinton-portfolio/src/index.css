@@ -1,50 +1,52 @@
-/* Google Font */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
-:root{
-    --bg-color:#0f172a;
-    --card-color:#1e293b;
-    --primary:#3b82f6;
-    --primary-hover:#2563eb;
-    --text:#f8fafc;
-    --text-light:#94a3b8;
-    --border:#334155;
+:root {
+  --bg-color: #121417;
+  --card-color: #1B1E23;
+  --surface: #1B1E23;
+  --border: #2A2E35;
+  --text: #F3F4F6;
+  --text-light: #CBD5E1;
+  --muted: #94A3B8;
+  --primary: #38BDF8;
+  --primary-hover: #0284C7;
+  color-scheme: dark;
 }
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg-color) !important;
+  color: var(--text);
+  line-height: 1.7;
 }
-
-html{
-    scroll-behavior:smooth;
+#root { min-height: 100vh; background: var(--bg-color); }
+section { padding: 100px 0; background-color: transparent; }
+h1,h2,h3,h4,h5,h6 { color: var(--text); font-weight: 700; }
+p { color: var(--text-light); }
+a { color: var(--primary); text-decoration: none; }
+a:hover { color: var(--primary-hover); }
+img { max-width: 100%; display: block; }
+.section-subtitle { color: var(--primary); text-transform: uppercase; letter-spacing: 2px; font-weight: 600; margin-bottom: 10px; }
+.section-title { color: var(--text); font-size: 2.5rem; margin-bottom: 30px; }
+.card, .list-group-item {
+  background-color: var(--surface) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
 }
-
-body{
-    font-family:'Poppins',sans-serif;
-    background:var(--bg-color);
-    color:var(--text);
-    line-height:1.7;
+.btn-primary {
+  --bs-btn-bg: var(--primary);
+  --bs-btn-border-color: var(--primary);
+  --bs-btn-hover-bg: var(--primary-hover);
+  --bs-btn-hover-border-color: var(--primary-hover);
+  --bs-btn-color: #082f49;
+  --bs-btn-hover-color: #fff;
 }
-
-section{
-    padding:100px 0;
-}
-
-h1,h2,h3,h4,h5,h6{
-    font-weight:700;
-}
-
-p{
-    color:var(--text-light);
-}
-
-a{
-    text-decoration:none;
-}
-
-img{
-    max-width:100%;
-    display:block;
+.btn-outline-light { color: var(--text); border-color: var(--muted); }
+.btn-outline-light:hover { color: #fff; background: var(--primary-hover); border-color: var(--primary-hover); }
+::selection { background: rgba(56,189,248,.28); color: var(--text); }
+@media (max-width: 768px) {
+  section { padding: 72px 0; }
+  .section-title { font-size: 2rem; }
 }
