@@ -50,3 +50,13 @@ img { max-width: 100%; display: block; }
   section { padding: 72px 0; }
   .section-title { font-size: 2rem; }
 }
+
+.portfolio-footer {
+  background: var(--card-color);
+  border-top: 1px solid var(--border);
+  color: var(--text-light);
+}
+.portfolio-footer h4 { color: var(--text); }
+.portfolio-footer p { color: var(--muted); }
+.portfolio-footer a { color: var(--text-light) !important; transition: color .2s ease; }
+.portfolio-footer a:hover { color: var(--primary) !important; }
