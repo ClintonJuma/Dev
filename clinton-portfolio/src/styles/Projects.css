@@ -238,3 +238,85 @@
 .project-group-heading h3 { color: var(--text); }
 .project-group-heading > p:last-child { color: var(--text-light); }
 .spreadsheet-project-buttons .btn { flex: 1; }
+
+
+/* ---------- CASE STUDY / PROOF OF WORK ---------- */
+.projects-intro {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+  color: var(--text-light);
+  line-height: 1.75;
+}
+
+.project-case-study {
+  margin: 1.1rem 0 .25rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(255,255,255,.018);
+  overflow: hidden;
+}
+
+.project-case-study summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 12px 15px;
+  color: var(--primary);
+  font-size: .9rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.project-case-study summary::-webkit-details-marker { display: none; }
+.project-case-study summary::after {
+  content: "+";
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--primary);
+}
+.project-case-study[open] summary::after { content: "−"; }
+.project-case-study summary:hover { background: rgba(56,189,248,.055); }
+
+.case-study-content {
+  padding: 2px 15px 15px;
+  border-top: 1px solid var(--border);
+}
+
+.case-study-block { margin-top: 15px; }
+.case-study-block h5 {
+  color: var(--text);
+  font-size: .88rem;
+  font-weight: 650;
+  margin-bottom: 6px;
+}
+.case-study-block p,
+.case-study-block li,
+.case-study-evidence {
+  color: var(--text-light);
+  font-size: .87rem;
+  line-height: 1.65;
+}
+.case-study-block p { margin-bottom: 0; }
+.case-study-block ol {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.case-study-block li { padding-left: .2rem; margin-bottom: 4px; }
+.case-study-outcome {
+  padding: 12px;
+  border-left: 2px solid var(--primary);
+  background: rgba(56,189,248,.045);
+  border-radius: 0 7px 7px 0;
+}
+.case-study-evidence { margin: 13px 0 0; font-style: italic; }
+
+.spreadsheet-project-buttons { flex-wrap: wrap; }
+.spreadsheet-project-buttons .btn { min-width: 170px; }
+
+@media(max-width: 575.98px) {
+  .project-case-study summary { padding: 11px 12px; }
+  .case-study-content { padding-left: 12px; padding-right: 12px; }
+}
