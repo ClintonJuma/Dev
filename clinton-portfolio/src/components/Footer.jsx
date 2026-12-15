@@ -1,6 +1,6 @@
 function Footer(){
     return (
-        <footer className="bg-dark text-light py-5 mt-5">
+        <footer className="portfolio-footer py-5 mt-5">
             <div className="container text-center">
                 <h4 className="fw-bold">
                     Clinton Nyamora Juma
