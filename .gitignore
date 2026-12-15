@@ -22,7 +22,10 @@ portfolio-backend/**/*.py[cod]
 portfolio-backend/db.sqlite3
 portfolio-backend/*.log
 
-portfolio-backend/media/
+# Ignore runtime uploads, but allow portfolio project assets
+portfolio-backend/media/*
+!portfolio-backend/media/projects/
+!portfolio-backend/media/projects/**
 
 # =========================
 # IDE
