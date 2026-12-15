@@ -84,7 +84,7 @@ function Education() {
 
             <FaGraduationCap className="education-icon" />
 
-            {education.title}
+            {education.title?.toLowerCase().includes("informatics") ? "BSc in Information Science (IT Specialization)" : education.title}
 
           </h3>
 
