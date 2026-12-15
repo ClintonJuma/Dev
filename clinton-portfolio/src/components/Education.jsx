@@ -96,7 +96,7 @@ function Education() {
 
           <p>
             <strong>
-              {education.level}
+              {education.level?.toLowerCase().includes("informatics") ? "BSc in Information Science (IT Specialization)" : education.level}
             </strong>
           </p>
 
