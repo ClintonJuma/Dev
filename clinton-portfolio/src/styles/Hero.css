@@ -1,79 +1,12 @@
-.hero{
-    min-height:90vh;
-}
-
-.hero h1{
-    font-size:4rem;
-    line-height:1.2;
-}
-
-.hero h2{
-    color:var(--primary);
-    margin:20px 0;
-    font-weight:600;
-}
-
-.hero p{
-    font-size:1.1rem;
-    max-width:550px;
-}
-
-.hero-btn{
-    border-radius:30px;
-    padding:12px 28px;
-    transition:.3s;
-    margin-right:10px;
-    margin-bottom:10px
-}
-
-.hero-btn:hover{
-    transform:translateY(-3px);
-}
-
-/* Download CV button */
-.btn-outline-light{
-    color:white;
-    border:2px solid white;
-}
-
-.btn-outline-light:hover{
-    background:var(--primary);
-    border-color:var(--primary);
-    color:white;
-}
-
-.hero img{
-    border-radius:50%;
-    border:5px solid var(--primary);
-    box-shadow:0 15px 40px rgba(59,130,246,.3);
-    margin:auto;
-}
-.hero-name{
-    color: var(--text) !important;
-    font-size: 4rem;
-    font-weight: 700;
-}
-
-.hero-name span{
-    color: var(--primary);
-}
-
-.hero-greeting{
-    color: var(--primary);
-    font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-    padding-top: 120px;
-}
-
-.hero .col-md-6{
-    padding: 30px;
-}
-
-.hero-title{
-    color:#60a5fa;
-    font-size:1.5rem;
-    font-weight:600;
-    line-height:1.5;
-}
+#home.hero { min-height: 92vh; display: flex; align-items: center; padding-top: 110px; background: radial-gradient(ellipse at 78% 42%, rgba(56,189,248,.08), transparent 36%), var(--bg-color); }
+.hero h1, .hero-name { color: var(--text) !important; font-size: clamp(2.6rem, 5vw, 4.3rem); line-height: 1.12; font-weight: 700; }
+.hero h2, .hero-title { color: var(--primary); margin: 18px 0; font-size: clamp(1.15rem, 2vw, 1.5rem); font-weight: 600; line-height: 1.5; }
+.hero p { color: var(--text-light); font-size: 1.05rem; max-width: 590px; }
+.hero-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.hero-btn { border-radius: 30px; padding: 11px 24px; transition: .25s ease; margin: 0 8px 8px 0; }
+.hero-btn:hover { transform: translateY(-2px); }
+.hero img { border-radius: 50%; border: 5px solid var(--primary); box-shadow: 0 18px 50px rgba(56,189,248,.14); margin: auto; }
+.hero .col-md-6 { padding: 30px; }
+.hero-greeting { color: var(--primary); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+.hero-name span { color: var(--primary); }
+@media(max-width: 768px) { #home.hero { min-height: auto; text-align: center; } .hero p { margin-left: auto; margin-right: auto; } .hero img { width: 230px; margin-top: 30px; } .hero-buttons { justify-content: center; } }
