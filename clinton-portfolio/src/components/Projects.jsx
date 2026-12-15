@@ -12,13 +12,12 @@ const spreadsheetProjects = [
     category: "Excel Dashboard | Retail Analytics",
     image: `${rawProjects}/flipsales_dashboard.png`,
     workbook: `${rawProjects}/FLIPKART%20SALES%20ANALYSIS.xlsx`,
-    description: "An interactive retail sales analysis built in Microsoft Excel to examine product performance, sales volume and category-level results. The dashboard brings key sales indicators together and lets viewers filter the results by product category, order year and month.",
+    description: "Interactive sales dashboard tracking $75.21M in revenue across 1,000 orders (3,097 units) to uncover top-performing categories and monthly sales trends.",
     highlights: [
-      "Summarises $75.21 million in recorded sales, 3,097 units sold and 1,000 recorded sales in the workbook dashboard.",
-      "Compares product-level quantity sold and sales value, alongside product and category sales comparisons.",
-      "Includes category, year and month filters to support focused exploration of the retail data."
+      "Dynamic KPI tracking for revenue, order volume, and product performance",
+      "Interactive slicers for instant filtering by category, year, and month"
     ],
-    technologies: ["Microsoft Excel", "Pivot Tables", "Pivot Charts", "Slicers", "Data Analysis"]
+    technologies: ["Microsoft Excel", "Pivot Tables", "Pivot Charts", "Slicers"]
   },
   {
     key: "cybersecurity-threats",
@@ -26,13 +25,12 @@ const spreadsheetProjects = [
     category: "Excel Dashboard | Cybersecurity Analytics",
     image: `${rawProjects}/cyber_sec_dashboard.png`,
     workbook: `${rawProjects}/Global_Cybersecurity_Threats_dashboard.xlsx`,
-    description: "An Excel dashboard exploring a global cybersecurity-threat dataset across countries, years and attack categories. It consolidates headline indicators and visual comparisons to make patterns in reported incidents, financial losses, affected users and resolution time easier to investigate.",
+    description: "Executive threat-intelligence dashboard analyzing $24.8B in reported losses and 250M+ affected users across 10 countries to identify high-risk attack vectors.",
     highlights: [
-      "Summarises 10 countries, reported losses of 24,809.83 million, 250,094,829 affected users and 17,289 hours of resolution time as displayed in the dashboard.",
-      "Compares incident distribution by country and year, and examines the distribution of DDoS, phishing, man-in-the-middle, SQL injection and ransomware attacks.",
-      "Compares country-level losses and affected users, with country and year filters for further exploration."
+      "Breakdown of DDoS, phishing, ransomware, SQL injection, and MitM trends",
+      "Country- and year-level filtering comparing financial loss against resolution time (17,289 hrs)"
     ],
-    technologies: ["Microsoft Excel", "Pivot Tables", "Pivot Charts", "Slicers", "Cybersecurity Data Analysis"]
+    technologies: ["Microsoft Excel", "Data Visualization", "KPI Modeling", "Slicers"]
   }
 ];
 
@@ -77,7 +75,7 @@ function ProjectCard({ project, copy, index }) {
             {technologies.map((tech) => <span key={tech} className="project-chip">{tech}</span>)}
           </div>
           <div className="project-buttons mt-auto">
-            {project.github && <a href={project.github} target="_blank" rel="noreferrer" className="btn btn-primary hero-btn"><FaGithub className="button-icon" /> Source Code</a>}
+            {project.github && <a href={project.github} target="_blank" rel="noreferrer" className="btn btn-primary hero-btn"><FaGithub className="button-icon" /> {Number(project.id) === 9 || Number(project.id) === 5 || Number(project.id) === 7 ? "View Analysis" : "Source Code"}</a>}
             {project.demo && project.demo !== project.github && <a href={project.demo} target="_blank" rel="noreferrer" className="btn btn-outline-light hero-btn"><FaExternalLinkAlt className="button-icon" /> Live Demo</a>}
           </div>
         </div>
@@ -108,7 +106,6 @@ function SpreadsheetCard({ project, index }) {
           </div>
           <div className="project-buttons mt-auto spreadsheet-project-buttons">
             <a href={project.workbook} download className="btn btn-primary hero-btn">Download Excel Workbook</a>
-            <a href={project.workbook} target="_blank" rel="noreferrer" className="btn btn-outline-light hero-btn">Open Workbook</a>
           </div>
           <p className="spreadsheet-note">The download contains the original Excel workbook. Open it in Excel to interact with the workbook and dashboard filters.</p>
         </div>
