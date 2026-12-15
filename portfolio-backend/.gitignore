@@ -15,8 +15,10 @@ __pycache__/
 db.sqlite3
 *.log
 
-# Uploaded media
-media/
+# Ignore runtime uploads, but allow portfolio project assets
+media/*
+!media/projects/
+!media/projects/**
 
 # IDE / editor files
 .vscode/
