@@ -14,7 +14,7 @@ const spreadsheetProjects = [
     workbook: `${rawProjects}/FLIPKART%20SALES%20ANALYSIS.xlsx`,
     description: "An interactive retail sales analysis built in Microsoft Excel to examine product performance, sales volume and category-level results. The dashboard brings key sales indicators together and lets viewers filter the results by product category, order year and month.",
     highlights: [
-      "Summarises ₹75.21 million in recorded sales, 3,097 units sold and 1,000 recorded sales in the workbook dashboard.",
+      "Summarises $75.21 million in recorded sales, 3,097 units sold and 1,000 recorded sales in the workbook dashboard.",
       "Compares product-level quantity sold and sales value, alongside product and category sales comparisons.",
       "Includes category, year and month filters to support focused exploration of the retail data."
     ],
