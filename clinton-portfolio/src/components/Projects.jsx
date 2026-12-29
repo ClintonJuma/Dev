@@ -237,8 +237,10 @@ function Projects() {
   // Keep selected work visible even when the API is slow or unavailable. API records
   // enrich the curated links, while the local entries provide a reliable fallback.
   const availableProjects = fallbackProjects.map((fallback) => ({
-    ...fallback,
-    ...(projectsData.find((project) => Number(project.id) === Number(fallback.id)) || {})
+    ...(projectsData.find((project) => Number(project.id) === Number(fallback.id)) || {}),
+    // Curated links and case-study metadata stay authoritative; the API enriches
+    // display records but cannot replace links after notebooks are reorganised.
+    ...fallback
   }));
   const getOrderedProjects = (ids) => ids.map((id) => availableProjects.find((project) => Number(project.id) === id)).filter(Boolean);
 
