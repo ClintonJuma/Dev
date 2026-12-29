@@ -1,212 +1,95 @@
-
 import { useEffect, useState } from "react";
 import axios from "axios";
-import "../styles/Education.css";
 
-import {
-  FaGraduationCap,
-  FaCertificate,
-  FaExternalLinkAlt
-} from "../icons/icons";
+const API_BASE = "https://clinton-portfolio-backend.onrender.com/api/projects";
 
+const fallbackEducation = [{
+  id: "degree-fallback",
+  title: "BSc in Information Science (IT Specialization)",
+  institution: "Technical University of Kenya",
+  level: "Bachelor’s degree",
+  description: "Completed December 2023."
+}];
+
+const fallbackCertifications = [
+  "Google IT Support Professional Certificate",
+  "IBM IT Support Technician",
+  "Cisco Networking Support & Security",
+  "Cisco Computer Hardware Basics",
+  "Google Data Analytics",
+  "Data Science with Python",
+  "Full Stack Web Development",
+  "KASNEB CISSE Foundation"
+];
 
 function Education() {
-
-  const [educationData, setEducationData] = useState([]);
+  const [education, setEducation] = useState([]);
   const [certifications, setCertifications] = useState([]);
-
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
-
-    // Fetch education / degrees
-    axios
-      .get("https://clinton-portfolio-backend.onrender.com/api/projects/education/")
-      .then((response) => {
-
-        console.log("Education:", response.data);
-
-        setEducationData(response.data);
-
-      })
-      .catch((error) => {
-
-        console.error("Error fetching education:", error);
-
-      });
-
-
-    // Fetch certifications
-    axios
-      .get("https://clinton-portfolio-backend.onrender.com/api/projects/certifications/")
-      .then((response) => {
-
-        console.log("Certifications:", response.data);
-
-        setCertifications(response.data);
-
-      })
-      .catch((error) => {
-
-        console.error("Error fetching certifications:", error);
-
-      });
-
+    let active = true;
+    Promise.all([
+      axios.get(`${API_BASE}/education/`, { timeout: 12000 }),
+      axios.get(`${API_BASE}/certifications/`, { timeout: 12000 })
+    ]).then(([educationResponse, certificationResponse]) => {
+      if (!active) return;
+      setEducation(Array.isArray(educationResponse.data) ? educationResponse.data : []);
+      setCertifications(Array.isArray(certificationResponse.data) ? certificationResponse.data : []);
+    }).catch(() => {
+      if (!active) return;
+      setLoadError(true);
+    }).finally(() => {
+      if (active) setLoading(false);
+    });
+    return () => { active = false; };
   }, []);
 
+  const displayedEducation = education.length ? education : fallbackEducation;
 
   return (
-
-    <section id="education">
-
-
-      <p className="section-subtitle text-center">
-        EDUCATION
-      </p>
-
-
-      <h2 className="section-title text-center mb-5">
-        Academic Background & Certifications
-      </h2>
-
-
-
-      {/* Degrees */}
-
-      {educationData.map((education, index) => (
-
-        <div
-          className="education-card mb-5"
-          data-aos="fade-right"
-          key={education.id}
-        >
-
-          <h3 className="education-heading">
-
-            <FaGraduationCap className="education-icon" />
-
-            {education.title?.toLowerCase().includes("informatics") ? "BSc in Information Science (IT Specialization)" : education.title}
-
-          </h3>
-
-
-          <h5>
-            {education.institution}
-          </h5>
-
-
-          <p>
-            <strong>
-              {education.level?.toLowerCase().includes("informatics") ? "BSc in Information Science (IT Specialization)" : education.level}
-            </strong>
-          </p>
-
-
-          <p>
-            {education.description}
-          </p>
-
-
-          {/* View Degree */}
-
-          {education.document && (
-
-            <div className="mt-3">
-
-              <a
-                href={education.document}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-primary hero-btn"
-              >
-
-                <FaExternalLinkAlt className="button-icon" />
-
-                View Degree
-
-              </a>
-
-            </div>
-
-          )}
-
+    <section id="education" className="content-section education-section">
+      <div className="section-shell">
+        <div className="section-heading">
+          <p className="eyebrow">04 — Education &amp; credentials</p>
+          <h2>Grounded in learning.<br /><span>Focused on application.</span></h2>
         </div>
-
-      ))}
-
-
-
-      {/* Certifications */}
-
-      <h3 className="education-heading mb-4">
-
-        <FaCertificate className="education-icon" />
-
-        Professional Certifications
-
-      </h3>
-
-
-      <div className="row g-4">
-
-
-        {certifications.map((cert, index) => (
-
-          <div
-            className="col-md-6 col-lg-4"
-            key={cert.id}
-            data-aos="fade-left"
-            data-aos-delay={index * 100}
-          >
-
-            <div className="cert-card">
-
-
-              <h5>
-                {cert.title}
-              </h5>
-
-
-              <p>
-                {cert.issuer}
-              </p>
-
-
-              {/* View Certificate */}
-
-              {cert.certificate && (
-
-                <a
-                  href={cert.certificate}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn-outline-light hero-btn mt-2"
-                >
-
-                  <FaExternalLinkAlt className="button-icon" />
-
-                  View Certificate
-
-                </a>
-
-              )}
-
-
-            </div>
-
+        <div className="education-layout">
+          <div className="degree-panel">
+            <span className="panel-label">Academic background</span>
+            {displayedEducation.map((item) => (
+              <article className="degree-item" key={item.id || item.title}>
+                <span className="degree-icon" aria-hidden="true">✳</span>
+                <div>
+                  <h3>{item.title?.toLowerCase().includes("informatics") ? "BSc in Information Science (IT Specialization)" : item.title}</h3>
+                  <p className="degree-institution">{item.institution}</p>
+                  <p>{item.description || item.level}</p>
+                  {item.document && <a className="text-link" href={item.document} target="_blank" rel="noopener noreferrer">View degree certificate <span aria-hidden="true">↗</span></a>}
+                </div>
+              </article>
+            ))}
           </div>
-
-        ))}
-
-
+          <div className="cert-panel">
+            <div className="cert-panel-heading"><span className="panel-label">Professional development</span><span className="cert-count">{certifications.length || fallbackCertifications.length} credentials</span></div>
+            {loading ? (
+              <p className="data-state" role="status">Loading credentials…</p>
+            ) : (
+              <ul className="cert-list">
+                {(certifications.length ? certifications : fallbackCertifications.map((title) => ({ id: title, title }))).map((cert) => (
+                  <li key={cert.id || cert.title}>
+                    <div><strong>{cert.title}</strong>{cert.issuer && <span>{cert.issuer}</span>}</div>
+                    {cert.certificate && <a href={cert.certificate} target="_blank" rel="noopener noreferrer" aria-label={`View ${cert.title} certificate`}>View ↗</a>}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {loadError && <p className="data-note">The live credential service could not be reached. Showing the saved credential list where available.</p>}
+          </div>
+        </div>
       </div>
-
-
     </section>
-
   );
-
 }
 
-
 export default Education;
-
