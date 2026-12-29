@@ -5,7 +5,7 @@ const API_BASE = "https://clinton-portfolio-backend.onrender.com/api/projects";
 
 const fallbackEducation = [{
   id: "degree-fallback",
-  title: "BSc in Information Science (IT Specialization)",
+  title: "BSc in Information Science (Informatics Specialization)",
   institution: "Technical University of Kenya",
   level: "Bachelor’s degree",
   description: "Completed December 2023."
@@ -13,7 +13,7 @@ const fallbackEducation = [{
 
 const fallbackCertifications = [
   "Google IT Support Professional Certificate",
-  "IBM IT Support Technician",
+  "IBM Technical Support Certificate",
   "Cisco Networking Support & Security",
   "Cisco Computer Hardware Basics",
   "Google Data Analytics",
@@ -62,7 +62,7 @@ function Education() {
               <article className="degree-item" key={item.id || item.title}>
                 <span className="degree-icon" aria-hidden="true">✳</span>
                 <div>
-                  <h3>{item.title?.toLowerCase().includes("informatics") ? "BSc in Information Science (IT Specialization)" : item.title}</h3>
+                  <h3>{item.title?.toLowerCase().includes("informatics") ? "BSc in Information Science (Informatics Specialization)" : item.title}</h3>
                   <p className="degree-institution">{item.institution}</p>
                   <p>{item.description || item.level}</p>
                   {item.document && <a className="text-link" href={item.document} target="_blank" rel="noopener noreferrer">View degree certificate <span aria-hidden="true">↗</span></a>}
