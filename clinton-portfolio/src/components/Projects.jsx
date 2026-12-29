@@ -50,7 +50,7 @@ const machineLearningProjects = [
   {
     title: "Heart Disease Classification",
     summary: "An interactive Streamlit demo that loads a saved Scikit-learn model and accepts 13 input features for an educational classification prediction.",
-    image: "https://deepthought.sh/images/blog/heart-disease-voting-ensemble.png",
+    image: "/heart-ml-visual.svg",
     imageAlt: "Digital heart illustration representing a machine-learning classification project",
     url: "https://heart-disease-classifier-llii.onrender.com",
     action: "Live Demo",
