@@ -4,6 +4,7 @@ import "../styles/Projects.css";
 import { FaGithub, FaExternalLinkAlt } from "../icons/icons";
 
 const rawProjects = "https://raw.githubusercontent.com/ClintonJuma/Dev/main/portfolio-backend/media/projects";
+const portfolioAssets = "https://clinton-juma.vercel.app";
 
 const spreadsheetProjects = [
   {
@@ -12,11 +13,11 @@ const spreadsheetProjects = [
     category: "Excel Dashboard · Retail Analytics",
     image: `${rawProjects}/flipsales_dashboard.png`,
     workbook: `${rawProjects}/FLIPKART%20SALES%20ANALYSIS.xlsx`,
-    description: "An interactive view of retail performance, designed to make sales activity and product trends easier to explore.",
-    problem: "Sales records are difficult to interpret quickly when key measures and trends are scattered across rows of transaction data.",
-    contribution: "Prepared the workbook and built an interactive Excel dashboard to bring headline sales measures and category trends into one view.",
+    description: "An interactive Excel dashboard for exploring retail sales performance, order activity and product trends.",
+    problem: "Raw sales records make it difficult to compare performance quickly or identify which categories and periods contribute most to recorded sales.",
+    contribution: "Prepared the workbook and built an interactive dashboard that brings key sales measures and category trends into one place.",
     process: ["Structured the source data for analysis", "Used PivotTables and PivotCharts to summarise sales", "Added KPI views and slicers for category and time-based exploration"],
-    outcome: "Delivered a reusable dashboard for exploring $75.21M in recorded revenue across 1,000 orders and 3,097 units. These are dataset totals, not a claimed business uplift.",
+    outcome: "The workbook reports $75.21M in revenue across 1,000 orders and 3,097 units in its dataset. These are dataset totals, not a claimed business uplift.",
     highlights: ["Revenue, order volume and product-performance KPIs", "Interactive slicers for category, year and month"],
     technologies: ["Microsoft Excel", "PivotTables", "PivotCharts", "Slicers"]
   },
@@ -26,56 +27,130 @@ const spreadsheetProjects = [
     category: "Excel Dashboard · Cybersecurity Analytics",
     image: `${rawProjects}/cyber_sec_dashboard.png`,
     workbook: `${rawProjects}/Global_Cybersecurity_Threats_dashboard.xlsx`,
-    description: "A threat-intelligence dashboard for exploring reported cyber incidents, financial losses and affected users across countries.",
-    problem: "Threat datasets can be difficult to compare across attack types, locations and time periods without a consolidated view.",
+    description: "An Excel dashboard for comparing reported cyber incidents, attack categories, financial losses and affected users across countries.",
+    problem: "Threat datasets are difficult to compare across attack types, locations and years when the key measures are spread across raw records.",
     contribution: "Organised the workbook into an executive-style dashboard with headline measures, attack-type breakdowns and interactive filters.",
     process: ["Prepared and organised the dataset for dashboard analysis", "Built summary measures and visual comparisons", "Added country and year filters to support focused exploration"],
-    outcome: "The dashboard summarises dataset figures including $24.8B in reported losses, 250M+ affected users across 10 countries and 17,289 hours of resolution time. These are source-data figures, not independently verified real-world totals.",
-    highlights: ["DDoS, phishing, ransomware, SQL injection and MitM breakdowns", "Country- and year-level filtering for comparing reported measures"],
+    outcome: "The workbook summarises source-dataset figures including $24.8B in reported losses, 250M+ affected users across 10 countries and 17,289 hours of resolution time. These are dataset figures, not independently verified global totals.",
+    highlights: ["Attack-type comparisons including DDoS, phishing and ransomware", "Country- and year-level filtering"],
     technologies: ["Microsoft Excel", "Data Visualisation", "KPI Modelling", "Slicers"]
   }
 ];
 
+const fallbackProjects = [
+  {
+    id: 5, title: "Online Retail Analysis & Prediction", category: "Data Analysis · Visualisation · Machine Learning",
+    technologies: "Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn",
+    github: "https://github.com/ClintonJuma/DATA-SCIENCE--ML/blob/main/Analysis%20Online%20retail%20Shop%20.ipynb",
+    demo: "https://github.com/ClintonJuma/DATA-SCIENCE--ML/blob/main/Analysis%20Online%20retail%20Shop%20.ipynb",
+    image: `${portfolioAssets}/online_retail.png`
+  },
+  {
+    id: 6, title: "Student Dataset Analysis & Classification", category: "Data Analysis · Visualisation · Machine Learning",
+    technologies: "Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn",
+    github: "https://github.com/ClintonJuma/DATA-SCIENCE--ML/blob/main/Analysis%20Student%20Depression%20dataset.ipynb",
+    demo: "https://github.com/ClintonJuma/DATA-SCIENCE--ML/blob/main/Analysis%20Student%20Depression%20dataset.ipynb",
+    image: `${portfolioAssets}/students.png`
+  },
+  {
+    id: 7, title: "Netflix Catalogue Exploratory Analysis", category: "Data Analysis · Visualisation",
+    technologies: "Python, Pandas, NumPy, Matplotlib, Seaborn",
+    github: "https://github.com/ClintonJuma/Data_Analysis-/blob/main/projects/media-and-entertainment/netflix-catalogue-analysis.ipynb",
+    demo: "https://github.com/ClintonJuma/Data_Analysis-/blob/main/projects/media-and-entertainment/netflix-catalogue-analysis.ipynb",
+    image: `${portfolioAssets}/netflix.png`
+  },
+  {
+    id: 9, title: "Cybersecurity Attacks Data Analysis", category: "Data Analysis · Visualisation · Machine Learning",
+    technologies: "Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn",
+    github: "https://github.com/ClintonJuma/DATA-SCIENCE--ML/blob/main/Cyber%20Attacks%20from%202015%20abnalysis%20.ipynb",
+    demo: "https://github.com/ClintonJuma/DATA-SCIENCE--ML/blob/main/Cyber%20Attacks%20from%202015%20abnalysis%20.ipynb",
+    image: `${portfolioAssets}/cyber.png`
+  },
+  {
+    id: 10, title: "Loan Eligibility Classification: Decision Trees & Random Forest", category: "Machine Learning · Classification",
+    technologies: "Python, Pandas, NumPy, Scikit-learn, Decision Trees, Random Forest",
+    github: "https://github.com/ClintonJuma/DATA-SCIENCE--ML/blob/main/Decision%20Tree%20and%20Random%20Forest%20Algorithm%20B4.ipynb",
+    demo: "https://github.com/ClintonJuma/DATA-SCIENCE--ML/blob/main/Decision%20Tree%20and%20Random%20Forest%20Algorithm%20B4.ipynb",
+    image: `${portfolioAssets}/trees.png`
+  },
+  {
+    id: 11, title: "Small Language Model Training with a BPE Tokenizer", category: "Deep Learning · Natural Language Processing",
+    technologies: "Python, Tokenisation, Byte Pair Encoding, Neural Networks",
+    github: "https://github.com/ClintonJuma/Deep-Mind/blob/main/Training_SLM_with_BPE_Tokenizer.ipynb",
+    demo: "https://github.com/ClintonJuma/Deep-Mind/blob/main/Training_SLM_with_BPE_Tokenizer.ipynb",
+    image: `${portfolioAssets}/deep.png`
+  },
+  {
+    id: 8, title: "Zabs Explorers Tourism Website", category: "Web Development · React",
+    technologies: "React, JavaScript, React Router, Bootstrap, Vite",
+    github: "https://github.com/ClintonJuma/Tours-Website",
+    demo: "https://zabs-explorers.onrender.com",
+    image: `${portfolioAssets}/tours.jpg`
+  }
+];
+
 const featuredProjects = {
-  8: {
-    title: "Tourism Website & Digital Customer Experience",
-    description: "A responsive website project focused on presenting a tourism business and its offering clearly across screen sizes.",
-    problem: "A tourism business needs an accessible online presence where visitors can understand its offering and navigate key information.",
-    contribution: "Built the frontend experience and structured the site content and interface for responsive browsing.",
-    process: ["Structured pages with HTML and React components", "Applied CSS and Bootstrap for layout and responsive behaviour", "Used JavaScript to support interface interactions"],
-    outcome: "Delivered a responsive website project. No verified traffic, enquiry or conversion results are currently available.",
-    evidence: "Review the source code and live demo to inspect the implementation."
-  },
-  9: {
-    title: "Cybersecurity Incident Data Analysis",
-    description: "A Python notebook project exploring cyber-attack data to identify patterns across incident attributes.",
-    problem: "Cybersecurity records need cleaning and exploration before meaningful comparisons and patterns can be examined.",
-    contribution: "Prepared and analysed the dataset, created visualisations and experimented with machine-learning approaches.",
-    process: ["Inspected and cleaned data using Python and Pandas", "Explored distributions and relationships using NumPy and visualisation", "Experimented with machine-learning methods to examine patterns"],
-    outcome: "Produced a notebook-based analytical workflow. This is exploratory analysis, not a deployed threat-detection product or a validated security model.",
-    evidence: "Open the analysis notebook to inspect the data preparation, exploration and modelling work."
-  },
   5: {
-    title: "Retail Operations Data Analysis & Prediction",
-    description: "An end-to-end exploratory analysis of online retail data, with predictive modelling experiments.",
-    problem: "Raw retail transactions require preparation and analysis before they can reveal customer, product and sales patterns.",
-    contribution: "Cleaned and explored the dataset, visualised relationships and trained predictive models as part of an analytical workflow.",
-    process: ["Prepared and validated data using Python and Pandas", "Performed exploratory analysis and visualisation", "Applied modelling workflows and reviewed model performance"],
-    outcome: "Created a reproducible analysis and modelling exercise. No independently measured business uplift or production model deployment is claimed.",
-    evidence: "Open the notebook to review the analysis and modelling workflow."
+    title: "Online Retail Analysis & Prediction",
+    description: "An end-to-end notebook examining online retail transactions, customer and product patterns, and predictive modelling experiments.",
+    problem: "Raw retail transactions are difficult to interpret before they are cleaned, explored and summarised into meaningful patterns.",
+    contribution: "Prepared the dataset, explored distributions and relationships, visualised findings and experimented with supervised learning models.",
+    process: ["Inspected and cleaned the retail data using Pandas", "Explored distributions and relationships with statistical summaries and charts", "Prepared features, split data and experimented with machine-learning models"],
+    outcome: "A notebook-based analytical workflow combining exploratory analysis, visualisation and prediction. No production deployment or measured business uplift is claimed.",
+    evidence: "The notebook is the primary evidence for the preparation, analysis and modelling steps."
+  },
+  6: {
+    title: "Student Dataset Analysis & Classification",
+    description: "A notebook exploring a student-related dataset through data preparation, visual analysis and classification experiments.",
+    problem: "Student datasets can contain many related attributes, making it difficult to understand distributions and patterns without systematic analysis.",
+    contribution: "Cleaned and explored the records, visualised selected relationships and experimented with machine-learning classification.",
+    process: ["Inspected data types, missing values and category distributions", "Prepared and visualised relevant features with Pandas and Seaborn", "Applied train/test splitting and classification experiments"],
+    outcome: "An educational data-analysis exercise. Its outputs are not a mental-health diagnosis, clinical screening tool or validated intervention."
   },
   7: {
-    title: "Media Catalogue Data Exploration",
-    description: "An exploratory analysis of a streaming-media catalogue to understand its content mix and distribution.",
-    problem: "A large media catalogue contains patterns that are not immediately visible in raw tabular records.",
-    contribution: "Cleaned and explored the catalogue dataset and created visual summaries of its characteristics.",
-    process: ["Reviewed fields, missing values and data types", "Cleaned and transformed records with Pandas", "Used descriptive analysis and Matplotlib visualisations to explore catalogue patterns"],
-    outcome: "Delivered a notebook-based exploratory analysis. It is a data exploration project rather than a production reporting platform.",
-    evidence: "Open the analysis notebook to inspect the cleaning, exploration and visualisation."
+    title: "Netflix Catalogue Exploratory Analysis",
+    description: "An exploratory analysis of a streaming catalogue to examine its content mix, release patterns, countries and genre distribution.",
+    problem: "A large catalogue contains trends that are not immediately visible in raw tabular records.",
+    contribution: "Cleaned and explored the catalogue dataset and created visual summaries to compare content characteristics.",
+    process: ["Reviewed fields, missing values and data types", "Cleaned and transformed records with Pandas", "Used descriptive analysis and visualisation to explore catalogue patterns"],
+    outcome: "A notebook-based exploratory analysis, not a production reporting platform."
+  },
+  9: {
+    title: "Cybersecurity Attacks Data Analysis",
+    description: "A Python notebook exploring cyber-attack records, visualising incident attributes and experimenting with predictive models.",
+    problem: "Cybersecurity datasets need cleaning and exploration before attack attributes and trends can be compared meaningfully.",
+    contribution: "Prepared the dataset, examined patterns, produced visualisations and tested several regression approaches.",
+    process: ["Inspected and cleaned records with Pandas", "Explored distributions and relationships using Matplotlib and Seaborn", "Prepared features, split the data and experimented with regression models"],
+    outcome: "An exploratory notebook using a historical dataset. It is not a live threat-intelligence feed, operational detection system or validated security model."
+  },
+  10: {
+    title: "Loan Eligibility Classification: Decision Trees & Random Forest",
+    description: "A supervised-learning exercise that applies tree-based classifiers to a loan eligibility dataset.",
+    problem: "The exercise explores how applicant attributes can be used to classify historical loan-eligibility outcomes.",
+    contribution: "Prepared the dataset and implemented decision-tree and random-forest modelling workflows.",
+    process: ["Reviewed applicant features and the eligibility target", "Prepared data for model training", "Trained tree-based classifiers and examined their predictions"],
+    outcome: "An educational machine-learning exercise only. It is not a credit-scoring product or a model validated for real lending decisions."
+  },
+  11: {
+    title: "Small Language Model Training with a BPE Tokenizer",
+    description: "A deep-learning notebook exploring subword tokenisation and the training workflow for a small next-token language model.",
+    problem: "Language models require text to be converted into tokens before sequences can be used for model training.",
+    contribution: "Implemented and explored Byte Pair Encoding tokenisation and a small language-model training workflow.",
+    process: ["Reviewed text preprocessing and tokenisation", "Explored Byte Pair Encoding vocabulary construction", "Worked through sequence preparation and next-token model training"],
+    outcome: "A learning and experimentation notebook, not a production language model or deployed AI service."
+  },
+  8: {
+    title: "Zabs Explorers Tourism Website",
+    description: "A responsive React website concept for presenting destinations, travel experiences, a gallery and contact information.",
+    problem: "A tourism brand needs a clear, mobile-friendly web presence where visitors can browse sample experiences and find enquiry information.",
+    contribution: "Built the multi-page frontend and navigation for the Home, Explore, Gallery, About and Contact sections.",
+    process: ["Structured the site using reusable React pages and React Router", "Built responsive layouts with Bootstrap", "Added destination browsing, category filtering and gallery content"],
+    outcome: "A deployed frontend demonstration. Prices and tour availability are illustrative; no live booking, payment or enquiry backend is connected."
   }
 };
 
-const analysisPriority = [9, 5, 7];
+const analysisPriority = [5, 6, 7];
+const machineLearningPriority = [9, 10, 11];
 const developmentPriority = [8];
 
 function CaseStudy({ study }) {
@@ -83,22 +158,10 @@ function CaseStudy({ study }) {
     <details className="project-case-study">
       <summary>Explore the project case study</summary>
       <div className="case-study-content">
-        <div className="case-study-block">
-          <h5>The challenge</h5>
-          <p>{study.problem}</p>
-        </div>
-        <div className="case-study-block">
-          <h5>My contribution</h5>
-          <p>{study.contribution}</p>
-        </div>
-        <div className="case-study-block">
-          <h5>Approach</h5>
-          <ol>{study.process.map((step) => <li key={step}>{step}</li>)}</ol>
-        </div>
-        <div className="case-study-block case-study-outcome">
-          <h5>Outcome & scope</h5>
-          <p>{study.outcome}</p>
-        </div>
+        <div className="case-study-block"><h5>The challenge</h5><p>{study.problem}</p></div>
+        <div className="case-study-block"><h5>My contribution</h5><p>{study.contribution}</p></div>
+        <div className="case-study-block"><h5>Approach</h5><ol>{study.process.map((step) => <li key={step}>{step}</li>)}</ol></div>
+        <div className="case-study-block case-study-outcome"><h5>Outcome & scope</h5><p>{study.outcome}</p></div>
         {study.evidence && <p className="case-study-evidence">{study.evidence}</p>}
       </div>
     </details>
@@ -106,12 +169,7 @@ function CaseStudy({ study }) {
 }
 
 function ProjectCard({ project, copy, index }) {
-  if (!copy) return null;
-  const technologies = (project.technologies || "")
-    .split(",")
-    .map((tech) => tech.trim())
-    .filter(Boolean);
-
+  const technologies = (project.technologies || "").split(",").map((tech) => tech.trim()).filter(Boolean);
   return (
     <div className="col-md-6 col-lg-6 mb-4" key={project.id} data-aos="zoom-in" data-aos-delay={index * 100}>
       <article className="project-card h-100">
@@ -121,11 +179,9 @@ function ProjectCard({ project, copy, index }) {
           <p className="project-category">{project.category}</p>
           <p className="project-description">{copy.description}</p>
           <CaseStudy study={copy} />
-          <div className="project-tech">
-            {technologies.map((tech) => <span key={tech} className="project-chip">{tech}</span>)}
-          </div>
+          <div className="project-tech">{technologies.map((tech) => <span key={tech} className="project-chip">{tech}</span>)}</div>
           <div className="project-buttons mt-auto">
-            {project.github && <a href={project.github} target="_blank" rel="noreferrer" className="btn btn-primary hero-btn"><FaGithub className="button-icon" /> {Number(project.id) === 9 || Number(project.id) === 5 || Number(project.id) === 7 ? "View Analysis" : "Source Code"}</a>}
+            {project.github && <a href={project.github} target="_blank" rel="noreferrer" className="btn btn-primary hero-btn"><FaGithub className="button-icon" /> {Number(project.id) === 8 ? "Source Code" : "View Notebook"}</a>}
             {project.demo && project.demo !== project.github && <a href={project.demo} target="_blank" rel="noreferrer" className="btn btn-outline-light hero-btn"><FaExternalLinkAlt className="button-icon" /> Live Demo</a>}
           </div>
         </div>
@@ -146,13 +202,8 @@ function SpreadsheetCard({ project, index }) {
           <p className="project-category">{project.category}</p>
           <p className="project-description">{project.description}</p>
           <CaseStudy study={project} />
-          <div className="spreadsheet-highlights">
-            <h5>Dashboard capabilities</h5>
-            <ul>{project.highlights.map((item) => <li key={item}>{item}</li>)}</ul>
-          </div>
-          <div className="project-tech">
-            {project.technologies.map((tech) => <span key={tech} className="project-chip">{tech}</span>)}
-          </div>
+          <div className="spreadsheet-highlights"><h5>Dashboard capabilities</h5><ul>{project.highlights.map((item) => <li key={item}>{item}</li>)}</ul></div>
+          <div className="project-tech">{project.technologies.map((tech) => <span key={tech} className="project-chip">{tech}</span>)}</div>
           <div className="project-buttons mt-auto spreadsheet-project-buttons">
             <a href={project.workbook} download className="btn btn-primary hero-btn">Download Excel Workbook</a>
             <a href={project.image} target="_blank" rel="noreferrer" className="btn btn-outline-light hero-btn"><FaExternalLinkAlt className="button-icon" /> View Dashboard</a>
@@ -168,15 +219,8 @@ function ProjectGroup({ title, subtitle, projects, startIndex = 0 }) {
   if (!projects.length) return null;
   return (
     <div className="project-group">
-      <div className="project-group-heading">
-        <p className="section-subtitle text-center">{subtitle}</p>
-        <h3 className="text-center">{title}</h3>
-      </div>
-      <div className="row g-4">
-        {projects.map((project, index) => (
-          <ProjectCard key={project.id} project={project} copy={featuredProjects[Number(project.id)]} index={startIndex + index} />
-        ))}
-      </div>
+      <div className="project-group-heading"><p className="section-subtitle text-center">{subtitle}</p><h3 className="text-center">{title}</h3></div>
+      <div className="row g-4">{projects.map((project, index) => <ProjectCard key={project.id} project={project} copy={featuredProjects[Number(project.id)]} index={startIndex + index} />)}</div>
     </div>
   );
 }
@@ -187,35 +231,38 @@ function Projects() {
   useEffect(() => {
     axios.get("https://clinton-portfolio-backend.onrender.com/api/projects/")
       .then((response) => setProjectsData(Array.isArray(response.data) ? response.data : []))
-      .catch((error) => console.error("Error fetching projects:", error));
+      .catch((error) => console.error("Portfolio API unavailable; showing curated project links.", error));
   }, []);
 
-  const getOrderedProjects = (ids) => ids
-    .map((id) => projectsData.find((project) => Number(project.id) === id))
-    .filter((project) => project && featuredProjects[Number(project.id)]);
+  // Keep selected work visible even when the API is slow or unavailable. API records
+  // enrich the curated links, while the local entries provide a reliable fallback.
+  const availableProjects = fallbackProjects.map((fallback) => ({
+    ...fallback,
+    ...(projectsData.find((project) => Number(project.id) === Number(fallback.id)) || {})
+  }));
+  const getOrderedProjects = (ids) => ids.map((id) => availableProjects.find((project) => Number(project.id) === id)).filter(Boolean);
 
   return (
     <section id="projects" className="container py-5">
       <p className="section-subtitle text-center">SELECTED TECHNICAL WORK</p>
       <h2 className="section-title text-center mb-3">Projects demonstrating practical capabilities</h2>
       <p className="text-center projects-intro mb-5">
-        Explore the problem, approach, work delivered and supporting evidence behind selected projects.
-        Each case study distinguishes demonstrated outputs from outcomes that have not been measured.
+        Each project highlights the problem explored, the approach taken and the evidence available.
+        Dataset findings are not presented as independently verified business outcomes.
       </p>
 
       <div className="project-group">
         <div className="project-group-heading">
           <p className="section-subtitle text-center">01 · SPREADSHEET ANALYTICS</p>
           <h3 className="text-center">Excel Analysis & Interactive Dashboards</h3>
-          <p className="text-center">Open a dashboard preview or download the workbook to explore it yourself.</p>
+          <p className="text-center">View the dashboard previews or download the original Excel workbooks.</p>
         </div>
-        <div className="row g-4">
-          {spreadsheetProjects.map((project, index) => <SpreadsheetCard key={project.key} project={project} index={index} />)}
-        </div>
+        <div className="row g-4">{spreadsheetProjects.map((project, index) => <SpreadsheetCard key={project.key} project={project} index={index} />)}</div>
       </div>
 
-      <ProjectGroup title="Python & Jupyter Notebook Projects" subtitle="02 · DATA ANALYSIS & DATA SCIENCE" projects={getOrderedProjects(analysisPriority)} startIndex={2} />
-      <ProjectGroup title="Web & Software Development" subtitle="03 · DEVELOPMENT" projects={getOrderedProjects(developmentPriority)} startIndex={5} />
+      <ProjectGroup title="Data Analysis & Visualisation" subtitle="02 · PYTHON & JUPYTER NOTEBOOKS" projects={getOrderedProjects(analysisPriority)} startIndex={2} />
+      <ProjectGroup title="Machine Learning & Deep Learning" subtitle="03 · MODEL EXPERIMENTS" projects={getOrderedProjects(machineLearningPriority)} startIndex={5} />
+      <ProjectGroup title="Web & Software Development" subtitle="04 · DEVELOPMENT" projects={getOrderedProjects(developmentPriority)} startIndex={8} />
     </section>
   );
 }
