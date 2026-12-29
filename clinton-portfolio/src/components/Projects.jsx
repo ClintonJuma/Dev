@@ -156,8 +156,8 @@ function ProjectCard({ project }) {
       <div className="project-body">
         <h4>{project.title}</h4>
         <div className="project-story">
-          <div><span>Challenge</span><p>{project.problem}</p></div>
-          <div><span>Approach</span><p>{project.solution}</p></div>
+          <div><span>Problem</span><p>{project.problem}</p></div>
+          <div><span>Solution</span><p>{project.solution}</p></div>
         </div>
         <div className="project-stack" aria-label="Technology stack">
           {project.stack.map((item) => <span key={item}>{item}</span>)}
