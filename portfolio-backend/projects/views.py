@@ -57,29 +57,32 @@ class ContactMessageCreateAPIView(generics.CreateAPIView):
         safe_message = escape(contact_message.message).replace("\n", "<br>")
         subject_name = " ".join(contact_message.name.splitlines())[:100]
 
-        response = requests.post(
-            "https://api.resend.com/emails",
-            headers={
-                "Authorization": f"Bearer {settings.RESEND_API_KEY}",
-                "Content-Type": "application/json",
-            },
-            json={
-                "from": "Portfolio <onboarding@resend.dev>",
-                "to": ["clintonjuma4400@gmail.com"],
-                "subject": f"New Portfolio Message from {subject_name}",
-                "html": f"""
-                    <h2>New message from your portfolio</h2>
-                    <p><strong>Name:</strong> {safe_name}</p>
-                    <p><strong>Email:</strong> {safe_email}</p>
-                    <p><strong>Message:</strong></p>
-                    <p>{safe_message}</p>
-                """,
-            },
-            timeout=15,
-        )
-
-        if response.status_code >= 400:
-            print("Resend email error:", response.text)
+        try:
+            response = requests.post(
+                "https://api.resend.com/emails",
+                headers={
+                    "Authorization": f"Bearer {settings.RESEND_API_KEY}",
+                    "Content-Type": "application/json",
+                },
+                json={
+                    "from": "Portfolio <onboarding@resend.dev>",
+                    "to": ["clintonjuma4400@gmail.com"],
+                    "subject": f"New Portfolio Message from {subject_name}",
+                    "html": f"""
+                        <h2>New message from your portfolio</h2>
+                        <p><strong>Name:</strong> {safe_name}</p>
+                        <p><strong>Email:</strong> {safe_email}</p>
+                        <p><strong>Message:</strong></p>
+                        <p>{safe_message}</p>
+                    """,
+                },
+                timeout=15,
+            )
+            if response.status_code >= 400:
+                print("Resend email error:", response.text)
+        except requests.RequestException as error:
+            # Keep the saved contact message even if the email provider is unavailable.
+            print("Resend request failed:", str(error))
 
 
 def home(request):
