@@ -1,29 +1,24 @@
-import { useEffect } from "react";
-import AOS from "aos";
-
-import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
 import About from "./components/About";
 import Skills from "./components/Skills";
-import Education from "./components/Education";
 import Projects from "./components/Projects";
+import Education from "./components/Education";
 import Contacts from "./components/Contacts";
 import Footer from "./components/Footer";
+import "./App.css";
 
 function App() {
-  useEffect(() => {
-    AOS.init({ duration: 700, once: true, easing: "ease-in-out" });
-  }, []);
-
   return (
     <>
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <Navbar />
-      <main>
+      <main id="main-content">
         <Hero />
         <About />
         <Skills />
-        <Education />
         <Projects />
+        <Education />
         <Contacts />
       </main>
       <Footer />
