@@ -54,7 +54,7 @@ class ContactMessageCreateAPIView(generics.CreateAPIView):
         # Escape all visitor-controlled values before embedding them in HTML email.
         safe_name = escape(contact_message.name)
         safe_email = escape(contact_message.email)
-        safe_message = escape(contact_message.message).replace("\\n", "<br>")
+        safe_message = escape(contact_message.message).replace("\n", "<br>")
         subject_name = " ".join(contact_message.name.splitlines())[:100]
 
         response = requests.post(
