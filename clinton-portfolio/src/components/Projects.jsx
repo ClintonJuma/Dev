@@ -132,8 +132,10 @@ function ProjectCard({ project, excel = false }) {
                 <a href={project.image} target="_blank" rel="noreferrer" className="btn btn-outline-light hero-btn">View Dashboard</a>
               </>
             ) : (
-              <a href={project.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary hero-btn">{project.action}</a>
-              {project.sourceUrl && <a href={project.sourceUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline-light hero-btn">Source Code</a>}
+              <>
+                <a href={project.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary hero-btn">{project.action}</a>
+                {project.sourceUrl && <a href={project.sourceUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline-light hero-btn">Source Code</a>}
+              </>
             )}
           </div>
         </div>
