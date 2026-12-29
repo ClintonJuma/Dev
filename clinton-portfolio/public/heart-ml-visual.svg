@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Machine learning and heart classification illustration</title>
+  <desc id="desc">A glowing digital heart connected to data visualisations and a neural network on a dark blue background.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071522"/><stop offset="1" stop-color="#111827"/></linearGradient>
+    <linearGradient id="heart" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#38bdf8"/><stop offset=".55" stop-color="#60a5fa"/><stop offset="1" stop-color="#fb7185"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#38bdf8" stop-opacity=".24"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="590" cy="330" r="270" fill="url(#glow)"/>
+  <g stroke="#164e63" stroke-opacity=".45" stroke-width="1">
+    <path d="M0 100H1200M0 200H1200M0 300H1200M0 400H1200M0 500H1200M0 600H1200"/>
+    <path d="M100 0V675M200 0V675M300 0V675M400 0V675M500 0V675M600 0V675M700 0V675M800 0V675M900 0V675M1000 0V675M1100 0V675"/>
+  </g>
+  <g fill="none" stroke="#0ea5e9" stroke-width="3" stroke-opacity=".65">
+    <path d="M80 170H230L270 130H355M80 510H250L295 465H390"/>
+    <path d="M820 150H925L970 195H1120M835 510H930L970 465H1120"/>
+    <path d="M145 170V260M145 510V425M1050 195V275M1050 465V390"/>
+  </g>
+  <g fill="#38bdf8">
+    <circle cx="230" cy="170" r="6"/><circle cx="355" cy="130" r="6"/><circle cx="250" cy="510" r="6"/>
+    <circle cx="925" cy="150" r="6"/><circle cx="1120" cy="195" r="6"/><circle cx="930" cy="510" r="6"/>
+  </g>
+  <g transform="translate(590 335)">
+    <path d="M0 185C-42 147-190 47-190-67C-190-150-92-187-30-119C-4-90 0-68 0-68C0-68 15-101 43-125C109-181 190-137 190-61C190 42 65 151 0 185Z" fill="#0b2235" stroke="url(#heart)" stroke-width="8"/>
+    <path d="M-24-150C-47-190-29-227 7-248M-8-140C18-194 49-211 82-226M-108-75C-60-95-30-76-7-36M7-68C48-101 83-100 120-80M-10-35C-32 11-25 63 1 112M-108 4C-61 22-40 58-36 100M100-5C56 25 45 64 47 106" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" stroke-opacity=".85"/>
+    <path d="M-30-119C-2-79 8-46 0-8M43-125C23-93 16-64 19-34" fill="none" stroke="#fb7185" stroke-width="5" stroke-linecap="round" stroke-opacity=".9"/>
+    <g fill="#7dd3fc"><circle cx="-108" cy="-75" r="7"/><circle cx="-7" cy="-36" r="7"/><circle cx="120" cy="-80" r="7"/><circle cx="-36" cy="100" r="7"/><circle cx="47" cy="106" r="7"/></g>
+  </g>
+  <g fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round">
+    <path d="M80 350H135L155 350L175 310L197 390L220 335L240 350H310"/>
+    <path d="M890 330L925 330L945 295L970 365L995 310L1015 330H1120"/>
+  </g>
+  <g transform="translate(90 425)" fill="#0ea5e9" fill-opacity=".75">
+    <rect x="0" y="75" width="24" height="85" rx="4"/><rect x="38" y="45" width="24" height="115" rx="4"/>
+    <rect x="76" y="15" width="24" height="145" rx="4"/><rect x="114" y="55" width="24" height="105" rx="4"/>
+    <rect x="152" y="0" width="24" height="160" rx="4"/>
+  </g>
+  <g transform="translate(930 105)" stroke="#38bdf8" stroke-width="2" stroke-opacity=".7" fill="none">
+    <path d="M0 0L90 40L180 0M0 0L90 100L180 0M0 0L90 160L180 80M0 80L90 40L180 160M0 160L90 100L180 160"/>
+    <g fill="#38bdf8" stroke="none"><circle cx="0" cy="0" r="13"/><circle cx="0" cy="80" r="13"/><circle cx="0" cy="160" r="13"/><circle cx="90" cy="40" r="13"/><circle cx="90" cy="100" r="13"/><circle cx="180" cy="0" r="13"/><circle cx="180" cy="80" r="13"/><circle cx="180" cy="160" r="13"/></g>
+  </g>
+  <ellipse cx="590" cy="580" rx="270" ry="28" fill="#0ea5e9" opacity=".14" filter="url(#soft)"/>
+  <ellipse cx="590" cy="580" rx="245" ry="20" fill="none" stroke="#38bdf8" stroke-width="3" stroke-opacity=".65"/>
+  <ellipse cx="590" cy="580" rx="190" ry="12" fill="none" stroke="#38bdf8" stroke-width="2" stroke-opacity=".4"/>
+</svg>
