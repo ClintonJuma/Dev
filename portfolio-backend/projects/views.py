@@ -1,5 +1,6 @@
 from django.db.models import Case, When, IntegerField
 from django.http import HttpResponse
+from django.utils.html import escape
 from rest_framework import generics
 import requests
 from django.conf import settings
@@ -48,11 +49,14 @@ class ContactMessageCreateAPIView(generics.CreateAPIView):
     serializer_class = ContactMessageSerializer
 
     def perform_create(self, serializer):
-
-        # Save the message to the database
         contact_message = serializer.save()
 
-        # Send the message through Resend
+        # Escape all visitor-controlled values before embedding them in HTML email.
+        safe_name = escape(contact_message.name)
+        safe_email = escape(contact_message.email)
+        safe_message = escape(contact_message.message).replace("\\n", "<br>")
+        subject_name = " ".join(contact_message.name.splitlines())[:100]
+
         response = requests.post(
             "https://api.resend.com/emails",
             headers={
@@ -62,22 +66,18 @@ class ContactMessageCreateAPIView(generics.CreateAPIView):
             json={
                 "from": "Portfolio <onboarding@resend.dev>",
                 "to": ["clintonjuma4400@gmail.com"],
-                "subject": f"New Portfolio Message from {contact_message.name}",
+                "subject": f"New Portfolio Message from {subject_name}",
                 "html": f"""
                     <h2>New message from your portfolio</h2>
-
-                    <p><strong>Name:</strong> {contact_message.name}</p>
-
-                    <p><strong>Email:</strong> {contact_message.email}</p>
-
+                    <p><strong>Name:</strong> {safe_name}</p>
+                    <p><strong>Email:</strong> {safe_email}</p>
                     <p><strong>Message:</strong></p>
-
-                    <p>{contact_message.message}</p>
+                    <p>{safe_message}</p>
                 """,
             },
+            timeout=15,
         )
 
-        # Show an error in the Django terminal if Resend rejects the email
         if response.status_code >= 400:
             print("Resend email error:", response.text)
 
