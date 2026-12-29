@@ -16,7 +16,7 @@ const skillGroups = [
     ]
   },
   {
-    title: "Networking & Security",
+    title: "Networking",
     icon: FaServer,
     skills: [
       "TCP/IP & IPv4 subnetting",
