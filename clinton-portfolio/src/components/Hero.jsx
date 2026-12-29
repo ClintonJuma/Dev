@@ -1,30 +1,41 @@
 import profile from "../assets/images/profile.jpg";
-import "../styles/Hero.css";
 
 function Hero() {
   return (
-    <section id="home" className="hero">
-      <div className="container">
-        <div className="row align-items-center">
-          <div className="col-md-6">
-            <p className="hero-greeting">ICT SUPPORT · INFRASTRUCTURE · DATA</p>
-            <h1>Clinton Nyamora Juma</h1>
-            <h2>ICT Officer | IT Support & Systems Administration | Networking</h2>
-            <p>
-              I support reliable business technology through user support,
-              systems administration and network troubleshooting. I also use
-              Excel, SQL and Python to analyse data and build practical web applications.
-            </p>
-            <div className="hero-buttons">
-              <a href="#projects" className="btn btn-primary hero-btn">View Projects</a>
-              <a href="#contact" className="btn btn-outline-light hero-btn">Contact Me</a>
-            </div>
+    <section id="home" className="hero-section section-shell">
+      <div className="hero-grid">
+        <div className="hero-copy">
+          <p className="eyebrow"><span className="status-dot" /> ICT professional · Nairobi, Kenya</p>
+          <h1>Clinton Nyamora <span>Juma.</span></h1>
+          <p className="hero-role">ICT Officer | IT Support &amp; Infrastructure</p>
+          <p className="hero-intro">
+            I keep workplace technology reliable through hands-on user support,
+            systems administration, network troubleshooting and practical IT operations.
+            I also build data-driven tools and web applications.
+          </p>
+          <div className="hero-actions">
+            <a className="button button-primary" href="#projects">Explore selected work <span aria-hidden="true">↗</span></a>
+            <a className="button button-secondary" href="#contact">Get in touch</a>
           </div>
-          <div className="col-md-6 text-center">
-            <img src={profile} alt="Portrait of Clinton Nyamora Juma" className="img-fluid rounded-circle shadow-lg" width="380" />
+          <div className="hero-proof" aria-label="Professional highlights">
+            <div><strong>30+</strong><span>staff supported</span></div>
+            <div><strong>50+</strong><span>IT assets tracked</span></div>
+            <div><strong>97k+</strong><span>rows analysed</span></div>
           </div>
         </div>
+        <div className="hero-visual">
+          <div className="portrait-frame">
+            <img src={profile} alt="Portrait of Clinton Nyamora Juma" width="440" height="520" fetchPriority="high" />
+          </div>
+          <div className="hero-caption">
+            <span className="caption-mark" aria-hidden="true">CJ</span>
+            <div><strong>Technology that works.</strong><span>Support · Infrastructure · Solutions</span></div>
+          </div>
+          <span className="visual-orbit orbit-one" aria-hidden="true" />
+          <span className="visual-orbit orbit-two" aria-hidden="true" />
+        </div>
       </div>
+      <div className="hero-bottomline"><span>01 / 05</span><span>Practical technology. Reliable operations.</span><a href="#about">Scroll to explore ↓</a></div>
     </section>
   );
 }
