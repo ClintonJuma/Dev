@@ -1,35 +1,33 @@
 # Personal Portfolio — React Frontend
 
-The frontend for my technical portfolio. It introduces my background and areas of work, and presents selected projects, education, certifications, and contact information.
+The React frontend for my technical portfolio. It presents my ICT background and selected work across spreadsheet analytics, Python data analysis, machine learning, and web development.
 
-## What it demonstrates
+## Featured project groups
 
-- Component-based interface development with React.
-- Responsive page layout and styling with Bootstrap and custom CSS.
-- Reusable components for the navigation, introduction, skills, education, project case studies, and contact section.
-- API integration with Axios to retrieve portfolio content from the Django backend.
-- Scroll-based interface effects using AOS.
+1. **Excel dashboards** — retail sales analysis and global cybersecurity-threat dataset analysis. The original `.xlsx` workbooks and dashboard previews are stored in `portfolio-backend/media/projects/`.
+2. **Python & Jupyter data analysis** — online retail analysis, student dataset exploration, and Netflix catalogue visualisation.
+3. **Machine learning & deep learning** — cybersecurity attack analysis, loan eligibility classification with decision trees and random forests, and a small language-model/BPE-tokenizer learning notebook.
+4. **Web development** — the Zabs Explorers React tourism website.
+
+The Projects section includes direct GitHub notebook links and Excel workbook downloads. Notebook outputs are exploratory and educational unless a project explicitly documents validation; dataset totals are not presented as independently verified business outcomes.
 
 ## Technology
 
-- React
-- JavaScript (ES modules)
-- Vite
-- Bootstrap
-- Axios
-- React Icons
-- AOS
+- React, JavaScript (ES modules), Vite
+- Bootstrap, Axios, React Icons, AOS
+- Django REST Framework API for database-backed portfolio content
+- Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn in selected notebook projects
 
 ## Run locally
 
 Requirements: Node.js and npm.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Create a production build and preview it:
+Production build:
 
 ```bash
 npm run build
@@ -38,25 +36,20 @@ npm run preview
 
 ## Configuration
 
-The projects section requests records from the portfolio API at `https://clinton-portfolio-backend.onrender.com/api/projects/`. If you run the backend locally or use a different deployment, update the API endpoint in `src/components/Projects.jsx` accordingly.
-
-## Project structure
-
-```text
-src/
-  components/   Reusable portfolio sections and UI
-  data/         Local education and project data
-  icons/        Shared icon components
-  styles/       Component stylesheets
-  App.jsx       Application composition
-  main.jsx      React entry point
-public/         Static assets and credential documents
-```
+The projects section retrieves records from the Django API at `https://clinton-portfolio-backend.onrender.com/api/projects/`. Curated project metadata and GitHub links are also included in the frontend so selected projects remain visible if the API is temporarily unavailable. When API records exist, they enrich the curated entries.
 
 ## Live portfolio
 
-[ clinton-juma.vercel.app ](https://clinton-juma.vercel.app)
+https://clinton-juma.vercel.app
+
+## Source repositories
+
+- Data analysis and visualisation: https://github.com/ClintonJuma/Data_Analysis-
+- Machine learning: https://github.com/ClintonJuma/DATA-SCIENCE--ML
+- Deep learning experiments: https://github.com/ClintonJuma/Deep-Mind
+- Excel workbooks and dashboard previews: https://github.com/ClintonJuma/Dev/tree/main/portfolio-backend/media/projects
+- Tourism website: https://github.com/ClintonJuma/Tours-Website
 
 ## Notes
 
-The frontend consumes portfolio content from the separate Django API. Do not place credentials or private environment values in frontend source code; browser-delivered values are public.
+The portfolio showcases selected learning and project work. No live booking engine, production threat-detection system, clinical model, or commercial ML deployment is claimed.
