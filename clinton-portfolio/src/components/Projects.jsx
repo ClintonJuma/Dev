@@ -73,7 +73,7 @@ const machineLearningProjects = [
     summary: "Prepared applicant data and compared Decision Tree and Random Forest classification approaches.",
     image: `${portfolioAssets}/trees.png`,
     url: "https://github.com/ClintonJuma/DATA-SCIENCE--ML/blob/main/Decision%20Tree%20and%20Random%20Forest%20Algorithm%20B4.ipynb",
-    action: "View Notebook",
+    action: "View Analysis",
     tools: ["Python", "Pandas", "Decision Trees", "Random Forest"]
   },
   {
@@ -81,7 +81,7 @@ const machineLearningProjects = [
     summary: "Explored Byte Pair Encoding and the workflow for preparing sequences and training a small language model.",
     image: `${portfolioAssets}/deep.png`,
     url: "https://github.com/ClintonJuma/Deep-Mind/blob/main/Training_SLM_with_BPE_Tokenizer.ipynb",
-    action: "View Notebook",
+    action: "View Analysis",
     tools: ["Python", "BPE", "Tokenisation", "Deep Learning"]
   }
 ];
