@@ -25,6 +25,7 @@ const excelProjects = [
 const notebookProjects = [
   {
     title: "Online Retail Analysis & Prediction",
+    action: "View Analysis",
     summary: "Cleaned and explored retail transactions, visualised customer and product patterns, and tested predictive models.",
     image: `${portfolioAssets}/online_retail.png`,
     url: "https://github.com/ClintonJuma/DATA-SCIENCE--ML/blob/main/Analysis%20Online%20retail%20Shop%20.ipynb",
@@ -32,6 +33,7 @@ const notebookProjects = [
   },
   {
     title: "Student Dataset Analysis & Classification",
+    action: "View Analysis",
     summary: "Prepared a student dataset, explored feature relationships and tested classification methods.",
     image: `${portfolioAssets}/students.png`,
     url: "https://github.com/ClintonJuma/DATA-SCIENCE--ML/blob/main/Analysis%20Student%20Depression%20dataset.ipynb",
@@ -39,6 +41,7 @@ const notebookProjects = [
   },
   {
     title: "Netflix Catalogue Analysis",
+    action: "View Analysis",
     summary: "Analysed catalogue data to explore content types, release patterns, countries and genres.",
     image: `${portfolioAssets}/netflix.png`,
     url: "https://github.com/ClintonJuma/Data_Analysis-/blob/main/netflix-catalogue-analysis.ipynb",
@@ -62,7 +65,7 @@ const machineLearningProjects = [
     summary: "Explored historical cyber-attack records, visualised patterns and experimented with predictive analysis.",
     image: `${portfolioAssets}/cyber.png`,
     url: "https://github.com/ClintonJuma/DATA-SCIENCE--ML/blob/main/Cyber%20Attacks%20from%202015%20abnalysis%20.ipynb",
-    action: "View Notebook",
+    action: "View Analysis",
     tools: ["Python", "Pandas", "Visualisation", "Scikit-learn"]
   },
   {
@@ -70,7 +73,7 @@ const machineLearningProjects = [
     summary: "Prepared applicant data and compared Decision Tree and Random Forest classification approaches.",
     image: `${portfolioAssets}/trees.png`,
     url: "https://github.com/ClintonJuma/DATA-SCIENCE--ML/blob/main/Decision%20Tree%20and%20Random%20Forest%20Algorithm%20B4.ipynb",
-    action: "View Notebook",
+    action: "View Analysis",
     tools: ["Python", "Pandas", "Decision Trees", "Random Forest"]
   },
   {
@@ -78,7 +81,7 @@ const machineLearningProjects = [
     summary: "Explored Byte Pair Encoding and the workflow for preparing sequences and training a small language model.",
     image: `${portfolioAssets}/deep.png`,
     url: "https://github.com/ClintonJuma/Deep-Mind/blob/main/Training_SLM_with_BPE_Tokenizer.ipynb",
-    action: "View Notebook",
+    action: "View Analysis",
     tools: ["Python", "BPE", "Tokenisation", "Deep Learning"]
   }
 ];
