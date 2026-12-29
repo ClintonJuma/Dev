@@ -1,22 +1,14 @@
-.skills-intro {
-  max-width: 720px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--muted, #94a3b8);
-  line-height: 1.7;
-}
-
 .skill-card {
+  height: 100%;
+  padding: 26px;
   background: var(--card-color);
   border: 1px solid var(--border);
   border-radius: 16px;
-  padding: 26px;
-  height: 100%;
-  transition: border-color .25s ease, transform .25s ease;
+  transition: border-color .2s ease, transform .2s ease;
 }
 
 .skill-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   border-color: var(--primary);
 }
 
@@ -24,15 +16,15 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  padding-bottom: 19px;
-  margin-bottom: 20px;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
   border-bottom: 1px solid var(--border);
 }
 
 .skill-card-heading h3 {
   margin: 0;
   color: var(--text);
-  font-size: 1.16rem;
+  font-size: 1.08rem;
   line-height: 1.4;
   font-weight: 650;
 }
@@ -47,49 +39,38 @@
   background: rgba(56,189,248,.1);
 }
 
-.skill-icon {
-  color: var(--primary);
-  font-size: 1.15rem;
-}
+.skill-icon { color: var(--primary); font-size: 1.15rem; }
 
-.skill-areas {
+.skill-list {
   display: grid;
-  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.skill-area h4 {
-  margin: 0 0 10px;
-  color: var(--text);
-  font-size: .88rem;
-  font-weight: 650;
-  letter-spacing: .025em;
-}
-
-.skills-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.skill-chip {
-  display: inline-flex;
-  align-items: center;
-  background: rgba(56,189,248,.07);
+.skill-list li {
+  position: relative;
+  padding-left: 14px;
   color: var(--text-light);
-  border: 1px solid rgba(56,189,248,.17);
-  border-radius: 7px;
-  padding: 6px 10px;
-  font-size: .79rem;
-  line-height: 1.45;
-  transition: background .2s ease, border-color .2s ease;
+  font-size: .9rem;
+  line-height: 1.5;
 }
 
-.skill-chip:hover {
-  background: rgba(56,189,248,.14);
-  border-color: rgba(56,189,248,.4);
+.skill-list li::before {
+  content: "";
+  position: absolute;
+  top: .62em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--primary);
 }
 
 @media (max-width: 575.98px) {
   .skill-card { padding: 20px; }
-  .skill-card-heading h3 { font-size: 1.05rem; }
+  .skill-card-heading h3 { font-size: 1rem; }
+  .skill-list { grid-template-columns: 1fr; gap: 8px; }
 }
