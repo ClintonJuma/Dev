@@ -92,7 +92,6 @@ const developmentProjects = [
     summary: "Developed a responsive real-estate platform where visitors can browse and filter property listings, view property details, and submit general enquiries or viewing requests. Includes a Django admin for managing listings and enquiries.",
     image: "https://raw.githubusercontent.com/ClintonJuma/RealEstate-website/main/realestate/properties/static/banner1.jpg",
     url: "https://zabs-legacy-homes.onrender.com",
-    sourceUrl: "https://github.com/ClintonJuma/RealEstate-website",
     action: "Show Demo",
     tools: ["Django", "Python", "PostgreSQL", "Bootstrap", "Render", "Neon"]
   },
@@ -134,7 +133,6 @@ function ProjectCard({ project, excel = false }) {
             ) : (
               <>
                 <a href={project.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary hero-btn">{project.action}</a>
-                {project.sourceUrl && <a href={project.sourceUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline-light hero-btn">Source Code</a>}
               </>
             )}
           </div>
