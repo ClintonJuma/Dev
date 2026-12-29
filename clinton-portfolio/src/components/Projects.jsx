@@ -86,7 +86,7 @@ const machineLearningProjects = [
 const developmentProjects = [
   {
     title: "Zabs Explorers Tours Website",
-    summary: "Built a responsive React tourism website with destination browsing, gallery content and visitor enquiry features.",
+    summary: "Built a responsive React tourism website with destination browsing, gallery and contact pages.",
     image: `${portfolioAssets}/tours.jpg`,
     url: "https://zabs-explorers.onrender.com",
     action: "View Demo",
@@ -129,7 +129,7 @@ function ProjectCard({ project, excel = false }) {
   );
 }
 
-function ProjectGroup({ title, projects, excel = false }) {
+function ProjectGroup({ title, projects, excel = false, browseLink }) {
   return (
     <div className="project-group">
       <div className="project-group-heading">
@@ -148,7 +148,7 @@ function Projects() {
       <p className="section-subtitle text-center">SELECTED WORK</p>
       <h2 className="section-title text-center mb-5">Projects</h2>
       <ProjectGroup title="Excel Dashboards" projects={excelProjects} excel />
-      <ProjectGroup title="Data Analysis & Jupyter Notebooks" projects={notebookProjects} />
+      <ProjectGroup title="Data Analysis & Jupyter Notebooks" projects={notebookProjects} browseLink={{ label: "Browse all 41 Jupyter notebooks", url: "https://github.com/ClintonJuma/Data_Analysis-" }} />
       <ProjectGroup title="Machine Learning & Deep Learning" projects={machineLearningProjects} />
       <ProjectGroup title="Web Development" projects={developmentProjects} />
     </section>
