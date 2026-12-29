@@ -1,45 +1,45 @@
 # Clinton Juma — Technical Portfolio
 
-This repository contains my personal portfolio website and its supporting API.
+A personal portfolio application presenting my ICT background and selected technical projects.
 
-## What is included
+## Repository layout
 
-- **clinton-portfolio/** — React frontend built with Vite. It presents my background, technical skills, education, selected projects, and contact section.
-- **portfolio-backend/** — Django REST Framework API that provides project, education, and certification records and accepts contact messages.
+- `clinton-portfolio/` — React + Vite frontend. Includes the Projects section and curated project links.
+- `portfolio-backend/` — Django REST Framework API and the original Excel workbooks/dashboard media used by the portfolio.
+
+## Featured work
+
+- Excel dashboards: Flipkart retail sales and global cybersecurity-threat dataset analysis.
+- Python/Jupyter: online retail, student dataset, Netflix catalogue.
+- Machine learning/deep learning: cyber-attack analysis, loan eligibility classification, small language model/BPE tokenisation.
+- Web development: Zabs Explorers tourism website.
+
+The Projects section contains direct links to the notebooks and downloadable Excel workbooks. Curated project cards remain visible if the API is unavailable; API records enrich those entries when available.
 
 ## Technology
 
-**Frontend:** React, JavaScript, Vite, Bootstrap, Axios.
-
-**Backend:** Python, Django, Django REST Framework, PostgreSQL-compatible database configuration, Cloudinary media storage, and Resend email integration.
+React, JavaScript, Vite, Bootstrap, Axios, Python, Django REST Framework, PostgreSQL, Cloudinary, and selected Python data-science libraries.
 
 ## Run locally
 
-### Frontend
-
+Frontend:
 ```bash
 cd clinton-portfolio
-npm install
+npm ci
 npm run dev
 ```
 
-### Backend
-
+Backend:
 ```bash
 cd portfolio-backend
 python -m venv .venv
-# Activate the environment, then:
 python -m pip install -r requirements.txt
 python manage.py migrate
 python manage.py runserver
 ```
 
-Configure backend environment variables before running or deploying. Do not commit secret keys, API tokens, database credentials, or production environment files.
+Configure required environment variables before running the backend. Never commit secrets or production credentials.
 
 ## Live portfolio
 
-[ clinton-juma.vercel.app ](https://clinton-juma.vercel.app)
-
-## Scope
-
-This repository is the portfolio application itself. The projects presented by the portfolio are separate pieces of work and should be reviewed in their own repositories or linked demonstrations.
+https://clinton-juma.vercel.app
