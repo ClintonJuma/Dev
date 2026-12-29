@@ -97,11 +97,11 @@ const developmentProjects = [
   },
   {
     title: "Zabs Explorers Tours Website",
-    summary: "Built a responsive React tourism website with destination browsing, gallery and contact pages.",
+    summary: "Built a full-stack tourism platform with a responsive React interface, destination browsing, gallery and enquiry workflows, backed by a Node.js API and PostgreSQL database with protected staff administration.",
     image: `${portfolioAssets}/tours.jpg`,
-    url: "https://zabs-explorers.onrender.com",
+    url: "https://zabs-explorers-app.onrender.com",
     action: "View Demo",
-    tools: ["React", "JavaScript", "Bootstrap", "Vite"]
+    tools: ["React", "JavaScript", "Node.js", "PostgreSQL", "Vite", "Render", "Neon"]
   }
 ];
 
