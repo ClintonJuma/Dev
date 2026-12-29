@@ -55,8 +55,8 @@ const fallbackProjects = [
   {
     id: 7, title: "Netflix Catalogue Exploratory Analysis", category: "Data Analysis · Visualisation",
     technologies: "Python, Pandas, NumPy, Matplotlib, Seaborn",
-    github: "https://github.com/ClintonJuma/Data_Analysis-/blob/main/projects/media-and-entertainment/netflix-catalogue-analysis.ipynb",
-    demo: "https://github.com/ClintonJuma/Data_Analysis-/blob/main/projects/media-and-entertainment/netflix-catalogue-analysis.ipynb",
+    github: "https://github.com/ClintonJuma/Data_Analysis-/blob/main/netflix-catalogue-analysis.ipynb",
+    demo: "https://github.com/ClintonJuma/Data_Analysis-/blob/main/netflix-catalogue-analysis.ipynb",
     image: `${portfolioAssets}/netflix.png`
   },
   {
@@ -79,6 +79,13 @@ const fallbackProjects = [
     github: "https://github.com/ClintonJuma/Deep-Mind/blob/main/Training_SLM_with_BPE_Tokenizer.ipynb",
     demo: "https://github.com/ClintonJuma/Deep-Mind/blob/main/Training_SLM_with_BPE_Tokenizer.ipynb",
     image: `${portfolioAssets}/deep.png`
+  },
+  {
+    id: 12, title: "Heart Disease Classification — Interactive ML Demo", category: "Machine Learning · Classification · Streamlit Deployment",
+    technologies: "Python, Streamlit, NumPy, Scikit-learn, Render",
+    github: "https://github.com/ClintonJuma/Machine-Learning-model",
+    demo: "https://heart-disease-classifier-llii.onrender.com",
+    image: ""
   },
   {
     id: 8, title: "Zabs Explorers Tourism Website", category: "Web Development · React",
@@ -131,6 +138,15 @@ const featuredProjects = {
     process: ["Reviewed applicant features and the eligibility target", "Prepared data for model training", "Trained tree-based classifiers and examined their predictions"],
     outcome: "An educational machine-learning exercise only. It is not a credit-scoring product or a model validated for real lending decisions."
   },
+  12: {
+    title: "Heart Disease Classification — Interactive ML Demo",
+    description: "A deployed Streamlit interface that loads the saved classification model from the repository and accepts 13 structured feature inputs for an educational prediction demonstration.",
+    problem: "A saved machine-learning model is more accessible when it can be explored through a simple interactive interface rather than requiring users to run a notebook locally.",
+    contribution: "Restored the repository application, connected the existing saved model to the Streamlit interface and deployed the Python application on Render.",
+    process: ["Loads the committed heartdisease_model.sav artifact", "Collects 13 input features through the existing Streamlit form", "Passes inputs to the saved classifier and displays its class output"],
+    outcome: "A live educational model-inference demonstration. The repository does not document verified training data, independent validation or measured model performance; the output is not a medical diagnosis and must not guide healthcare decisions.",
+    evidence: "The GitHub repository contains the application source, saved model artifact and deployment instructions."
+  },
   11: {
     title: "Small Language Model Training with a BPE Tokenizer",
     description: "A deep-learning notebook exploring subword tokenisation and the training workflow for a small next-token language model.",
@@ -150,7 +166,7 @@ const featuredProjects = {
 };
 
 const analysisPriority = [5, 6, 7];
-const machineLearningPriority = [9, 10, 11];
+const machineLearningPriority = [12, 9, 10, 11];
 const developmentPriority = [8];
 
 function CaseStudy({ study }) {
@@ -181,7 +197,7 @@ function ProjectCard({ project, copy, index }) {
           <CaseStudy study={copy} />
           <div className="project-tech">{technologies.map((tech) => <span key={tech} className="project-chip">{tech}</span>)}</div>
           <div className="project-buttons mt-auto">
-            {project.github && <a href={project.github} target="_blank" rel="noreferrer" className="btn btn-primary hero-btn"><FaGithub className="button-icon" /> {Number(project.id) === 8 ? "Source Code" : "View Notebook"}</a>}
+            {project.github && <a href={project.github} target="_blank" rel="noreferrer" className="btn btn-primary hero-btn"><FaGithub className="button-icon" /> {Number(project.id) === 8 || Number(project.id) === 12 ? "Source Code" : "View Notebook"}</a>}
             {project.demo && project.demo !== project.github && <a href={project.demo} target="_blank" rel="noreferrer" className="btn btn-outline-light hero-btn"><FaExternalLinkAlt className="button-icon" /> Live Demo</a>}
           </div>
         </div>
