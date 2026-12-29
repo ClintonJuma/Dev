@@ -1,46 +1,50 @@
-import { useState } from "react";
-import "../styles/Navbar.css";
+import { useEffect, useState } from "react";
+
+const links = [
+  ["About", "#about"],
+  ["Skills", "#skills"],
+  ["Projects", "#projects"],
+  ["Education", "#education"],
+  ["Contact", "#contact"]
+];
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, []);
+
   const closeMenu = () => setIsOpen(false);
 
-  const links = [
-    ["Home", "#home"],
-    ["About", "#about"],
-    ["Skills", "#skills"],
-    ["Education", "#education"],
-    ["Projects", "#projects"],
-    ["Contact", "#contact"]
-  ];
-
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark fixed-top custom-navbar" aria-label="Main navigation">
-      <div className="container">
-        <a className="navbar-brand" href="#home" onClick={closeMenu}>
-          Clinton Juma<span className="text-primary">.</span>
+    <header className="site-header">
+      <nav className="nav-shell" aria-label="Main navigation">
+        <a className="brand" href="#home" onClick={closeMenu} aria-label="Clinton Juma home">
+          <span className="brand-mark">CJ</span><span>Clinton Juma<span className="brand-period">.</span></span>
         </a>
         <button
-          className="navbar-toggler"
+          className={`menu-toggle ${isOpen ? "is-open" : ""}`}
           type="button"
-          onClick={() => setIsOpen((open) => !open)}
-          aria-label="Toggle navigation"
-          aria-controls="navbarNav"
+          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-controls="primary-navigation"
           aria-expanded={isOpen}
+          onClick={() => setIsOpen((open) => !open)}
         >
-          <span className="navbar-toggler-icon" />
+          <span /><span /><span />
         </button>
-        <div className={`navbar-collapse ${isOpen ? "show" : ""}`} id="navbarNav">
-          <ul className="navbar-nav ms-auto">
-            {links.map(([label, href]) => (
-              <li className="nav-item" key={href}>
-                <a className="nav-link fw-medium" href={href} onClick={closeMenu}>{label}</a>
-              </li>
-            ))}
-          </ul>
+        <div id="primary-navigation" className={`nav-links ${isOpen ? "is-open" : ""}`}>
+          {links.map(([label, href]) => (
+            <a key={href} href={href} onClick={closeMenu}>{label}</a>
+          ))}
+          <a className="nav-contact" href="#contact" onClick={closeMenu}>Let’s talk <span aria-hidden="true">↗</span></a>
         </div>
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
 }
 
