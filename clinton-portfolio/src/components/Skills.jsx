@@ -13,12 +13,12 @@ const skillGroups = [
     ]
   },
   {
-    title: "Networking & Security",
+    title: "Networking & Security Fundamentals",
     icon: FaServer,
     areas: [
       { label: "Networking fundamentals", skills: ["TCP/IP & OSI models", "IPv4 addressing & subnetting", "LAN, WAN & WLAN concepts", "Network devices & topologies", "Ethernet standards & cabling"] },
-      { label: "Configuration & troubleshooting", skills: ["Router and wireless access-point setup", "Switching and routing fundamentals", "DHCP, DNS & gateway concepts", "Connectivity and IP troubleshooting", "Ethernet cable testing & termination", "Wi-Fi configuration & fault diagnosis"] },
-      { label: "Security & operations", skills: ["Network security fundamentals", "Firewall and access-control concepts", "Antivirus & endpoint protection", "System updates and vulnerability awareness", "Secure configuration practices", "Network documentation & support"] }
+      { label: "Configuration & troubleshooting", skills: ["Router and wireless access-point setup", "Switching and routing fundamentals", "DHCP, DNS & gateway concepts", "Connectivity and IP troubleshooting", "Ethernet cabling and connectivity troubleshooting", "Wi-Fi configuration & fault diagnosis"] },
+      { label: "Security & operations", skills: ["Network security fundamentals", "Firewall and access-control fundamentals", "Antivirus & endpoint protection", "System updates and vulnerability awareness", "Secure configuration practices", "Network documentation & support"] }
     ]
   },
   {
@@ -28,7 +28,7 @@ const skillGroups = [
       { label: "Data handling", skills: ["Data entry & collection", "Data sourcing and preparation", "Data cleaning & transformation", "Data validation & quality checks", "Data organisation & management"] },
       { label: "Analysis & statistics", skills: ["Exploratory data analysis (EDA)", "Descriptive & inferential statistics", "Trend, pattern & variance analysis", "Correlation & hypothesis testing fundamentals", "SQL querying & relational data"] },
       { label: "Programming & modelling", skills: ["Python for data analysis", "Pandas & NumPy", "Regression & classification", "Machine learning fundamentals", "Feature preparation & model evaluation", "Jupyter Notebook workflows"] },
-      { label: "Visualisation & delivery", skills: ["Microsoft Excel & PivotTables", "Tableau dashboards", "Matplotlib visualisation", "KPI design & performance reporting", "Analytical storytelling & recommendations", "Reproducible analysis & reporting"] }
+      { label: "Visualisation & delivery", skills: ["Microsoft Excel & PivotTables", "Matplotlib visualisation", "KPI design & performance reporting", "Analytical storytelling & recommendations", "Reproducible analysis & reporting"] }
     ]
   },
   {
