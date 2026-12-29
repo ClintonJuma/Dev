@@ -88,7 +88,7 @@ const groups = [
         problem: "Catalogue data contains patterns across content type, release year, country and genre.",
         solution: "Explored and visualised catalogue records to compare content distribution and release patterns.",
         stack: ["Python", "Pandas", "NumPy", "Matplotlib"],
-        link: "https://github.com/ClintonJuma/Data_Analysis-/blob/main/netflix-catalogue-analysis.ipynb",
+        link: "https://github.com/ClintonJuma/Data_Analysis-/blob/main/Revised%20Analysis-Netflix1.ipynb",
         linkLabel: "View analysis"
       }
     ]
@@ -119,6 +119,28 @@ const groups = [
         stack: ["Python", "Pandas", "Visualisation", "Scikit-learn"],
         link: "https://github.com/ClintonJuma/DATA-SCIENCE--ML/blob/main/Cyber%20Attacks%20from%202015%20abnalysis%20.ipynb",
         linkLabel: "View analysis"
+      },
+      {
+        title: "N-grams vs Transformers",
+        category: "Deep-learning notebook",
+        image: `${publicAssets}/deep.png`,
+        alt: "Deep-learning study project preview",
+        problem: "Language models represent context in different ways, from fixed-length n-gram windows to transformer architectures.",
+        solution: "Explored the differences between n-gram language models and transformer-based approaches in a Python notebook.",
+        stack: ["Python", "N-grams", "Transformers", "Deep learning"],
+        link: "https://github.com/ClintonJuma/Deep-Mind/blob/main/NGrams_vs_Tranformers.ipynb",
+        linkLabel: "View notebook"
+      },
+      {
+        title: "BPE Tokenizer Implementation",
+        category: "NLP / tokenisation",
+        image: `${publicAssets}/bpe.jpg`,
+        alt: "Byte Pair Encoding tokenizer project preview",
+        problem: "Language models need a way to break text into reusable subword units.",
+        solution: "Implemented a Byte Pair Encoding tokenizer to explore how repeated character pairs are merged into tokens.",
+        stack: ["Python", "BPE", "Tokenisation", "NLP fundamentals"],
+        link: "https://github.com/ClintonJuma/Deep-Mind/blob/main/BPE_Tokenizer.ipynb",
+        linkLabel: "View notebook"
       },
       {
         title: "Loan Eligibility Classification",
