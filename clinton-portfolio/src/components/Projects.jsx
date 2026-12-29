@@ -138,6 +138,11 @@ function ProjectGroup({ title, projects, excel = false, browseLink }) {
       <div className="row g-4">
         {projects.map((project) => <ProjectCard key={project.title} project={project} excel={excel} />)}
       </div>
+      {browseLink && (
+        <div className="project-group-link">
+          <a href={browseLink.url} target="_blank" rel="noopener noreferrer">{browseLink.label}</a>
+        </div>
+      )}
     </div>
   );
 }
