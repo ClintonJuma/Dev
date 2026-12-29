@@ -1,82 +1,48 @@
-import "../styles/Skills.css";
-import { FaLaptopCode, FaServer, FaDatabase, FaTools } from "../icons/icons";
-
 const skillGroups = [
   {
+    number: "01",
     title: "ICT Support & Systems Administration",
-    icon: FaLaptopCode,
-    skills: [
-      "End-user support",
-      "Windows & Linux",
-      "Hardware & software troubleshooting",
-      "User accounts & access support",
-      "Active Directory fundamentals",
-      "Endpoint protection & backups",
-      "IT assets & documentation"
-    ]
+    intro: "Keeping users, devices and workplace systems productive.",
+    skills: ["End-user support & helpdesk", "Hardware and software troubleshooting", "Windows & Linux fundamentals", "User accounts and access support", "Active Directory fundamentals", "Endpoint protection and updates", "IT asset management", "Backups, SOPs and documentation"]
   },
   {
+    number: "02",
     title: "Networking",
-    icon: FaServer,
-    skills: [
-      "TCP/IP & IPv4 subnetting",
-      "LAN, WAN & Wi-Fi",
-      "Routers & switches",
-      "DNS & DHCP",
-      "Network troubleshooting",
-      "Network security fundamentals",
-      "Ethernet cabling"
-    ]
+    intro: "Supporting dependable wired and wireless connectivity.",
+    skills: ["TCP/IP and IPv4 subnetting", "LAN, WAN and Wi-Fi", "Routers and switches", "DNS and DHCP fundamentals", "Network troubleshooting", "Ethernet cabling", "Network security fundamentals"]
   },
   {
-    title: "Data Analytics & Data Science",
-    icon: FaDatabase,
-    skills: [
-      "Microsoft Excel & dashboards",
-      "SQL & PostgreSQL",
-      "Python: Pandas & NumPy",
-      "Data cleaning & validation",
-      "Exploratory data analysis",
-      "Statistics & visualisation",
-      "Scikit-learn fundamentals",
-      "Jupyter Notebook"
-    ]
+    number: "03",
+    title: "Data Analytics",
+    intro: "Turning raw information into clear, useful findings.",
+    skills: ["Microsoft Excel and dashboards", "SQL and PostgreSQL", "Python: Pandas and NumPy", "Data cleaning and validation", "Exploratory data analysis", "Statistics and visualisation", "Jupyter Notebook", "Scikit-learn fundamentals"]
   },
   {
+    number: "04",
     title: "Web & Systems Development",
-    icon: FaTools,
-    skills: [
-      "HTML, CSS & JavaScript",
-      "React",
-      "Python & Django",
-      "Django REST Framework",
-      "REST APIs",
-      "PostgreSQL & MySQL",
-      "Git & GitHub",
-      "Render & Vercel"
-    ]
+    intro: "Building and connecting practical web applications.",
+    skills: ["HTML, CSS and JavaScript", "React and Vite", "Python and Django", "Django REST Framework", "Node.js and REST APIs", "PostgreSQL and MySQL", "Git and GitHub", "Render, Neon and Vercel"]
   }
 ];
 
 function Skills() {
   return (
-    <section id="skills" className="container py-5">
-      <p className="section-subtitle text-center">TECHNICAL COMPETENCIES</p>
-      <h2 className="section-title text-center mb-5">Technical Skills</h2>
-      <div className="row g-4">
-        {skillGroups.map(({ title, icon: Icon, skills }, index) => (
-          <div className="col-md-6" key={title} data-aos="fade-up" data-aos-delay={index * 70}>
-            <article className="skill-card h-100">
-              <div className="skill-card-heading">
-                <span className="skill-icon-wrap"><Icon className="skill-icon" aria-hidden="true" /></span>
-                <h3>{title}</h3>
-              </div>
-              <ul className="skill-list">
-                {skills.map((skill) => <li key={skill}>{skill}</li>)}
-              </ul>
+    <section id="skills" className="content-section skills-section">
+      <div className="section-shell">
+        <div className="section-heading section-heading-row">
+          <div><p className="eyebrow">02 — Capabilities</p><h2>Technical <span>competencies.</span></h2></div>
+          <p className="section-aside">Four connected areas of practical work, supported by ongoing technical learning.</p>
+        </div>
+        <div className="skills-grid">
+          {skillGroups.map((group) => (
+            <article className="skill-panel" key={group.number}>
+              <div className="skill-panel-top"><span>{group.number}</span><span className="skill-arrow" aria-hidden="true">↗</span></div>
+              <h3>{group.title}</h3>
+              <p>{group.intro}</p>
+              <ul>{group.skills.map((skill) => <li key={skill}>{skill}</li>)}</ul>
             </article>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   );
