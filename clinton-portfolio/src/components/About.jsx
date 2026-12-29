@@ -7,7 +7,7 @@ function About() {
       </div>
       <div className="about-grid">
         <p className="about-lead">
-          I’m an ICT professional with a BSc in Information Science (IT Specialization)
+          I’m an ICT professional with a BSc in Information Science (Informatics Specialization)
           and practical experience supporting people, devices and business systems.
         </p>
         <div className="about-detail">
